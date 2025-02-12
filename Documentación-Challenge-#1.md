@@ -1,1 +1,114 @@
-Welcome to the Wiki_challenge1 wiki!
+# ¿Cómo puede diseñar un sistema IoT que recoja, analice y controle en tiempo real las condiciones de temperatura, humo-llama y/o gases en los cerros orientales de Bogotá para detectar incendios, y notificar in situ a las autoridades locales de manera efectiva?
+***
+## Solución Propuesta
+
+### Objetivos
+
+Para garantizar que el diseño del sistema IoT cumpla con los requisitos establecidos, se han definido los siguientes objetivos bajo la metodología SMART:
+
+**Específico:** Desarrollar un prototipo funcional capaz de detectar incendios en los cerros orientales de Bogotá mediante la medición de temperatura, presencia de gases y detección de llamas, alertando in situ con alarmas visuales y sonoras.
+
+**Medible (Measurable):** Implementar un sistema con sensores calibrados para detectar incrementos de temperatura mayores a 5°C en periodos cortos, concentraciones de gases por encima de 700 ppm y llamas en un radio de 80 cm.
+
+**Alcanzable:** Utilizar un microcontrolador Arduino Uno R3 y sensores de bajo costo del kit SunFounder para la implementación del sistema.
+
+**Relevante (Relevant):** Minimizar los tiempos de respuesta ante incendios en una zona ecológica crítica mediante la detección y alerta en tiempo real.
+
+**Limitado en el tiempo (Time-bound):** Completar la implementación y validación del prototipo en un periodo definido.
+
+### Diseño del Sistema
+
+El diseño del sistema IoT para la detección temprana de incendios se basa en una arquitectura de hardware y software que cumple con el estándar **ISO/IEC/IEEE 29148:2011** para la especificación de requisitos de sistemas.
+
+### Requisitos del Sistema
+
+#### Requisitos Funcionales
+
+- Detectar aumentos abruptos de temperatura y presencia de gases inflamables.
+- Identificar la presencia de llamas en el entorno.
+- Activar alarmas visuales y sonoras en caso de detección de incendio.
+- Mostrar en tiempo real los valores de los sensores en el display LCD.
+
+#### Requisitos No Funcionales
+
+- El sistema debe operar con un consumo energético eficiente.
+- La detección debe ser rápida y confiable para minimizar falsas alarmas.
+- Debe ser resistente a condiciones ambientales adversas.
+
+#### Requisitos de Interfaz
+
+- Comunicación entre el microcontrolador y los sensores mediante protocolos estándar (I2C, OneWire, entradas analógicas/digitales).
+- Interfaz visual mediante LCD 16x2 para mostrar información en tiempo real.
+- Alarmas audibles y visuales para una respuesta rápida.
+
+### Restricciones del Diseño
+
+#### Técnicas  
+- Uso exclusivo de hardware de bajo costo y fácil acceso (Arduino Uno R3 y sensores SunFounder).  
+- Operación autónoma sin necesidad de conexión a internet.  
+- Capacidad de procesamiento limitada del microcontrolador.  
+
+#### Económicas  
+- Desarrollo con componentes de bajo costo para garantizar accesibilidad y viabilidad financiera del proyecto.  
+
+#### Regulatorias  
+- Cumplimiento de normativas locales e internacionales en materia de seguridad y electrónica.  
+
+#### Espacio y peso  
+- Diseño compacto y liviano para facilitar su instalación en zonas de difícil acceso.  
+
+#### Escalabilidad  
+- Posibilidad de ampliar la red de sensores en futuras versiones para mejorar cobertura y precisión.  
+
+#### Temporales  
+- Implementación y validación del prototipo dentro de los plazos establecidos para garantizar su desarrollo eficiente.  
+
+### Arquitectura del Sistema
+
+#### Arquitectura Hardware
+
+El sistema se basa en una estructura de hardware que integra diversos componentes esenciales para la detección y respuesta ante incendios. En su núcleo, el **microcontrolador Arduino Uno R3** recibe y procesa señales provenientes de sensores especializados:  
+
+- **DS18B20** para temperatura.  
+- **MQ-2** para gases inflamables.  
+- **Sensor infrarrojo** para la detección de llamas.  
+
+Para la retroalimentación al usuario, se emplea una **pantalla LCD 16x2 I2C** que muestra en tiempo real los valores capturados. Además, se han implementado mecanismos de alerta mediante un **buzzer pasivo** para emitir sonidos de advertencia y un sistema de **luces LED (rojo y verde)** que indica el estado del sistema.  
+
+Esta configuración permite la detección rápida de incendios en entornos críticos, facilitando una respuesta inmediata ante situaciones de riesgo.
+
+#### Arquitectura Software
+
+El software se ha diseñado definiendo funciones para cada una de las principales responsabilidades del sistema. Se han implementado funciones específicas para:
+
+- **Adquisición de datos** desde los sensores.  
+- **Procesamiento de los valores capturados** y aplicación de umbrales para determinar condiciones de alerta.  
+- **Gestión de actuadores** como el buzzer y los LEDs para generar alarmas visuales y sonoras.  
+- **Actualización de la pantalla LCD** con la información del estado del sistema.  
+
+Esta estructura facilita la organización y mantenimiento del código, permitiendo una mejor comprensión e implementación del sistema.
+
+### Diagramas
+
+Se han elaborado un **diagrama de bloques** y un **diagrama de actividad** para describir la arquitectura y el flujo del sistema.
+
+- **Diagrama de bloques:** Representa la estructura general del sistema, mostrando la relación entre los sensores, el microcontrolador y los actuadores.  
+  - El **Arduino Uno R3** actúa como el centro de procesamiento, recibiendo datos del sensor de temperatura **DS18B20** mediante el protocolo **OneWire**, del sensor de gas **MQ-2** a través de una **entrada analógica** y del sensor de llama infrarrojo por una **entrada digital**.  
+  - Los datos procesados se reflejan en la pantalla **LCD 16x2**, conectada mediante el protocolo **I2C**.  
+  - En caso de detección de una condición de alerta, el sistema activa los actuadores: un **buzzer pasivo** para la alarma sonora y dos **LEDs (rojo y verde)** para la indicación visual del estado del sistema.  
+
+![Untitled diagram-2025-02-12-024416 (2)](https://github.com/user-attachments/assets/aadbc86e-1dbb-4ca5-b391-beb92256ca11)
+
+- **Diagrama de actividad:** Ilustra el flujo de decisiones del sistema.  
+  - Se inicia con la **medición de datos** por parte de los sensores.  
+  - Los valores son enviados al **microcontrolador Arduino Uno R3**, que evalúa si los valores superan los umbrales establecidos.  
+  - En caso afirmativo, se activa una **alarma** mediante el buzzer y un LED rojo.  
+  - Independientemente de la activación de la alarma, los **datos de los sensores se actualizan continuamente** en la pantalla LCD en tiempo real.  
+  - Para representar el **ciclo continuo de lectura de sensores**, se ha utilizado una **estructura de bucle** en el diagrama, asegurando que el sistema opere de manera ininterrumpida.  
+
+![activity diagram iot (1)](https://github.com/user-attachments/assets/a4185632-02b4-46af-9f08-a1936a3029f1)
+
+
+### Interconexión Hardware
+
+El sistema se diseñó considerando la escalabilidad a una solución real. Se presentan los esquemáticos de interconexión del **prototipo funcional**.
