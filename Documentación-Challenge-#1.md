@@ -8,13 +8,13 @@ Para garantizar que el diseño del sistema IoT cumpla con los requisitos estable
 
 **Específico:** Desarrollar un prototipo funcional capaz de detectar incendios en los cerros orientales de Bogotá mediante la medición de temperatura, presencia de gases y detección de llamas, alertando in situ con alarmas visuales y sonoras.
 
-**Medible (Measurable):** Implementar un sistema con sensores calibrados para detectar incrementos de temperatura mayores a 5°C en periodos cortos, concentraciones de gases por encima de 700 ppm y llamas en un radio de 80 cm.
+**Medible:** Implementar un sistema con sensores calibrados para detectar incrementos de temperatura periodos cortos, concentraciones de gases por encima de 700 ppm y llamas en un radio cercano.
 
 **Alcanzable:** Utilizar un microcontrolador Arduino Uno R3 y sensores de bajo costo del kit SunFounder para la implementación del sistema.
 
-**Relevante (Relevant):** Minimizar los tiempos de respuesta ante incendios en una zona ecológica crítica mediante la detección y alerta en tiempo real.
+**Relevante:** Minimizar los tiempos de respuesta ante incendios en una zona ecológica crítica mediante la detección y alerta en tiempo real.
 
-**Limitado en el tiempo (Time-bound):** Completar la implementación y validación del prototipo en un periodo definido.
+**Limitado en el tiempo:** Completar la implementación y validación del prototipo en un periodo definido.
 
 ### Diseño del Sistema
 
@@ -57,8 +57,7 @@ El diseño del sistema IoT para la detección temprana de incendios se basa en u
 #### Escalabilidad  
 - Posibilidad de ampliar la red de sensores en futuras versiones para mejorar cobertura y precisión.  
 
-#### Temporales  
-- Implementación y validación del prototipo dentro de los plazos establecidos para garantizar su desarrollo eficiente.  
+
 
 ### Arquitectura del Sistema
 
@@ -70,7 +69,7 @@ El sistema se basa en una estructura de hardware que integra diversos componente
 - **MQ-2** para gases inflamables.  
 - **Sensor infrarrojo** para la detección de llamas.  
 
-Para la retroalimentación al usuario, se emplea una **pantalla LCD 16x2 I2C** que muestra en tiempo real los valores capturados. Además, se han implementado mecanismos de alerta mediante un **buzzer pasivo** para emitir sonidos de advertencia y un sistema de **luces LED (rojo y verde)** que indica el estado del sistema.  
+Para la retroalimentación al usuario, se emplea una **pantalla LCD 16x2 I2C** que muestra en tiempo real los valores capturados. Además, se han implementado mecanismos de alerta mediante un **buzzer pasivo** para emitir sonidos de advertencia y un sistema de **luces LED (rojo, amarillo y verde)** que indica el estado del sistema. En caso de detectarse positivo dos de los factores, se emitirá una alarma de ciclo largo, menos alarmante, y se encenderá un LED amarillo. Por otro lado, si se detectan 3 factores, la alerta será de ciclo corto, alarmante y se encederá un LED rojo.
 
 Esta configuración permite la detección rápida de incendios en entornos críticos, facilitando una respuesta inmediata ante situaciones de riesgo.
 
