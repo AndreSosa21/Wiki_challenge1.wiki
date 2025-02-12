@@ -1,5 +1,5 @@
 # ¿Cómo puede diseñar un sistema IoT que recoja, analice y controle en tiempo real las condiciones de temperatura, humo-llama y/o gases en los cerros orientales de Bogotá para detectar incendios, y notificar in situ a las autoridades locales de manera efectiva?
-***
+
 ## Solución Propuesta
 
 ### Objetivos
