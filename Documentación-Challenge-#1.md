@@ -51,9 +51,6 @@ El diseño del sistema IoT para la detección temprana de incendios se basa en u
 #### Económicas  
 - Desarrollo con componentes de bajo costo para garantizar accesibilidad y viabilidad financiera del proyecto.  
 
-#### Regulatorias  
-- Cumplimiento de normativas locales e internacionales en materia de seguridad y electrónica.  
-
 #### Espacio y peso  
 - Diseño compacto y liviano para facilitar su instalación en zonas de difícil acceso.  
 
