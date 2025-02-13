@@ -108,7 +108,8 @@ Se han elaborado un **diagrama de bloques** y un **diagrama de actividad** para 
 ### Interconexión Hardware
 
 El sistema se diseñó considerando la escalabilidad a una solución real. Se presentan los esquemáticos de interconexión del **prototipo funcional**.
-![image](https://github.com/user-attachments/assets/11c92d1f-090b-4bb4-b2d7-670d156652fb)
+![image](https://github.com/user-attachments/assets/aaf86671-eba1-4ff9-b376-60f5acb49035)
+
 
 
 ## Configuración Experimental
