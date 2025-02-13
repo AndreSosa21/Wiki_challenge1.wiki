@@ -182,6 +182,7 @@ Se probaron tres escenarios distintos, combinando los sensores y evaluando la re
 ### **Eficiencia en la Detección**
 - El sistema responde correctamente a los distintos niveles de alerta.
 - Se observó que el sensor MQ-2 tarda unos segundos en estabilizarse, lo que puede generar retrasos en la detección de gases.
+-Al igual que el sensor de gases MQ-2, el sensor de temperatura DS18B20 tarda tiempo en equilibrarse luego de un cambio de temperatura.
 
 ### **Fiabilidad y Precisión**
 - La combinación de sensores evita falsas alarmas, ya que se requiere la activación de al menos dos factores para generar una alerta significativa.
@@ -190,7 +191,7 @@ Se probaron tres escenarios distintos, combinando los sensores y evaluando la re
 ### **Rendimiento del Hardware**
 - El Arduino Uno maneja correctamente los sensores y actuadores sin sobrecarga.
 - El buzzer y los LEDs responden sin retrasos.
-- La actualización del LCD es constante, aunque puede mejorarse eliminando el `lcd.clear();` en cada iteración.
+- La actualización del LCD es constante.
 
 ### **Limitaciones Detectadas**
 - **Sensor de llama:** Puede ser afectado por la iluminación ambiental; se recomienda calibración adicional.
