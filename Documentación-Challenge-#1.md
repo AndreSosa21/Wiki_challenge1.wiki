@@ -108,3 +108,88 @@ Se han elaborado un **diagrama de bloques** y un **diagrama de actividad** para 
 ### Interconexión Hardware
 
 El sistema se diseñó considerando la escalabilidad a una solución real. Se presentan los esquemáticos de interconexión del **prototipo funcional**.
+
+## Configuración Experimental
+
+### 1. Objetivo de la Experiencia
+Validar el funcionamiento del sistema de detección temprana de incendios mediante pruebas controladas con los sensores de temperatura, gas y llama, evaluando la respuesta de los actuadores (LEDs, buzzer y LCD) bajo diferentes escenarios de riesgo.
+
+### 2. Descripción del Alambrado
+El sistema está conectado en una **placa protoboard**, con el **Arduino Uno R3** como unidad central de procesamiento.
+
+#### Conexión de Sensores:
+- **DS18B20 (Temperatura)** → Pin digital 2
+- **MQ-2 (Gas)** → Pin analógico A1
+- **Sensor de llama** → Pin digital 1
+
+#### Conexión de Actuadores:
+- **LED verde** → Pin digital 8
+- **LED amarillo** → Pin digital 7
+- **LED rojo** → Pin digital 9
+- **Buzzer** → Pin digital 12
+- **Pantalla LCD I2C** → SDA (A4), SCL (A5), VCC (5V), GND (GND)
+
+---
+
+## Resultados Experimentales
+
+### 1. Pruebas Realizadas
+Se realizaron **pruebas unitarias** para verificar el correcto funcionamiento de cada sensor y actuador de forma independiente, seguidas de **pruebas de integración** para evaluar la respuesta del sistema completo.
+
+#### **Pruebas Unitarias:**
+- **Sensor de Temperatura:** Se compararon las lecturas del DS18B20 al aire y rodeándolo con las manos para ver su comportamiento y verificar precisión.
+- **Sensor de Gases:** Se expuso el MQ-2 a diferentes fuentes de gas y se midió su respuesta.
+- **Sensor de Llama:** Se probó con una fuente de llama real y con objetos oscuros para evaluar sensibilidad.
+- **Actuadores (LEDs, buzzer y LCD):** Se activaron manualmente con señales digitales desde el Arduino.
+
+#### **Pruebas de Integración:**
+Se probaron tres escenarios distintos, combinando los sensores y evaluando la reacción del sistema:
+
+##### **Escenario 1: Condiciones normales (Sin peligro)**
+- **Entrada:** Temperatura ambiente (23°C), sin gases detectados, sin presencia de llama.
+- **Salida esperada:**
+  - LED verde encendido
+  - LED amarillo y rojo apagados
+  - Buzzer inactivo
+  - LCD muestra valores normales
+- **Resultado obtenido:** Coincide con la expectativa.
+
+##### **Escenario 2: Posible Incendio (2 factores activados)**
+- **Entrada:** Aumento de temperatura (> 25°C) y detección de gases inflamables (> 700 en valor analógico).
+- **Salida esperada:**
+  - LED amarillo encendido
+  - LED rojo apagado
+  - Buzzer activado con intervalo de 2 segundos
+  - LCD muestra "POSIBLE INCENDIO!"
+- **Resultado obtenido:** Coincide con la expectativa.
+
+##### **Escenario 3: Incendio Confirmado (3 factores activados)**
+- **Entrada:** Aumento de temperatura (> 25°C), detección de gases (> 700) y detección de llama.
+- **Salida esperada:**
+  - LED rojo encendido
+  - LED amarillo y verde apagados
+  - Buzzer activado con intervalo de 500 ms
+  - LCD muestra "INCENDIO SEGURO!"
+- **Resultado obtenido:** Coincide con la expectativa.
+
+---
+
+## Análisis de Resultados
+
+### **Eficiencia en la Detección**
+- El sistema responde correctamente a los distintos niveles de alerta.
+- Se observó que el sensor MQ-2 tarda unos segundos en estabilizarse, lo que puede generar retrasos en la detección de gases.
+
+### **Fiabilidad y Precisión**
+- La combinación de sensores evita falsas alarmas, ya que se requiere la activación de al menos dos factores para generar una alerta significativa.
+- La medición de temperatura del DS18B20 es estable y precisa.
+
+### **Rendimiento del Hardware**
+- El Arduino Uno maneja correctamente los sensores y actuadores sin sobrecarga.
+- El buzzer y los LEDs responden sin retrasos.
+- La actualización del LCD es constante, aunque puede mejorarse eliminando el `lcd.clear();` en cada iteración.
+
+### **Limitaciones Detectadas**
+- **Sensor de llama:** Puede ser afectado por la iluminación ambiental; se recomienda calibración adicional.
+- **Tiempo de activación del MQ-2:** Requiere precalentamiento antes de ofrecer mediciones estables.
+
