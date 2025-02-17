@@ -108,12 +108,26 @@ Esta estructura facilita la organización y mantenimiento del código, permitien
 
 Se han elaborado un **diagrama de bloques** y un **diagrama de actividad** para describir la arquitectura y el flujo del sistema.
 
-- **Diagrama de bloques:** Representa la estructura general del sistema, mostrando la relación entre los sensores, el microcontrolador y los actuadores.  
+- **Diagrama de bloques (Hardware):** Representa la estructura general del sistema, mostrando la relación entre los sensores, el microcontrolador y los actuadores.  
   - El **Arduino Uno R3** actúa como el centro de procesamiento, recibiendo datos del sensor de temperatura **DS18B20** mediante el protocolo **OneWire**, del sensor de gas **MQ-2** a través de una **entrada analógica** y del sensor de llama infrarrojo por una **entrada digital**.  
   - Los datos procesados se reflejan en la pantalla **LCD 16x2**, conectada mediante el protocolo **I2C**.  
   - En caso de detección de una condición de alerta, el sistema activa los actuadores: un **buzzer pasivo** para la alarma sonora y dos **LEDs (rojo y verde)** para la indicación visual del estado del sistema.  
 
 ![Untitled diagram-2025-02-17-152027 (1)](https://github.com/user-attachments/assets/84c51b59-52b8-427b-abb1-c3ce80432c63)
+- **Diagrama de bloques (Software):** Representa la estructura general del sistema, mostrando la relación entre los sensores, el microcontrolador y los actuadores.
+    - El **Arduino Uno R3** actúa como el centro de procesamiento, recibiendo datos de:
+        - El sensor de **temperatura DS18B20** mediante el protocolo **OneWire**.
+        - El sensor de **gas MQ-2** a través de una **entrada analógica**.
+        - El sensor de **llama infrarrojo** por una **entrada digital**.
+    - Los datos procesados se reflejan en la pantalla **LCD 16x2**, conectada mediante el protocolo **I2C**.
+    - En caso de detección de una condición de alerta, el sistema activa los actuadores:
+    - Un **buzzer pasivo** para la alarma sonora.
+    - Dos **LEDs (rojo y verde)** para la indicación visual del estado del sistema.
+
+    - Ciclo continuo: Si las condiciones vuelven a la normalidad, se apagan las alarmas y se enciende el **LED Verde**.
+
+
+![mermaid-diagram-2025-02-17-165325 (1)](https://github.com/user-attachments/assets/9ec52be5-cdf9-457a-bf0d-b1773e7b5c71)
 
 - **Diagrama de actividad:** Ilustra el flujo de decisiones del sistema.  
   - Se inicia con la **medición de datos** por parte de los sensores.  
