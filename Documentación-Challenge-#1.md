@@ -247,46 +247,50 @@ Código fuente:
 const int buzzer = 12;          // Zumbador en D12
 const int gasSensorPin = A1;    // Sensor de gas en A1
 
-// LED
+// LEDs
 int red_led = 9;                // LED Rojo en D9
 int green_led = 8;              // LED Verde en D8
+int yellow_led = 10;            // LED Amarillo en D10 (nuevo)
 
 // LCD con I2C (dirección 0x27 puede variar, usar I2C Scanner si es necesario)
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 
 // Configuración del sensor de temperatura DS18B20
 #define ONE_WIRE_BUS 2          // Pin donde está conectado el sensor DS18B20
-OneWire oneWire(ONE_WIRE_BUS);  // Configura la comunicación OneWire
-DallasTemperature sensors(&oneWire); // Pasa la referencia a la librería DallasTemperature
+OneWire oneWire(ONE_WIRE_BUS);  
+DallasTemperature sensors(&oneWire); 
 
 // Variables de estado
-bool flameDetected = false;      // Estado del "sensor" de llama
-bool alarmActive = false;        // Estado general de alarma
-unsigned long previousAlarmTime = 0; // Tiempo de la última activación de la alarma
-int alarmInterval = 0;           // Intervalo de la alarma (1 segundo o 3 segundos)
+bool alarmActive = false;            
+unsigned long previousAlarmTime = 0; 
+int alarmInterval = 0;               
 
 void setup() {
   pinMode(buzzer, OUTPUT);
   pinMode(red_led, OUTPUT);
   pinMode(green_led, OUTPUT);
-  pinMode(FLAME_BUTTON_PIN, INPUT_PULLUP); // Botón con resistencia pull-up
+  pinMode(yellow_led, OUTPUT);         // Configuración del LED amarillo
+  pinMode(FLAME_BUTTON_PIN, INPUT_PULLUP);
 
-  lcd.init();       // Inicializa LCD I2C
-  lcd.backlight();  // Activa retroiluminación
+  lcd.init();       
+  lcd.backlight();  
 
   digitalWrite(green_led, HIGH); // Estado seguro inicial
+  digitalWrite(red_led, LOW);    // Aseguramos que rojo esté apagado
+  digitalWrite(yellow_led, LOW); // LED amarillo apagado inicialmente
+
   lcd.setCursor(0, 0);
   lcd.print("Sistema Listo");
 
-  // Inicializa el sensor de temperatura DS18B20
   sensors.begin();
 }
+
 void loop() {
   // Lectura de sensores
-  sensors.requestTemperatures(); // Solicita la temperatura al sensor DS18B20
-  float temp = sensors.getTempCByIndex(0); // Lee la temperatura en Celsius
-  int gasValue = analogRead(gasSensorPin);
-  bool buttonFlame = digitalRead(FLAME_BUTTON_PIN) == LOW; // LOW = botón presionado
+  sensors.requestTemperatures();                
+  float temp = sensors.getTempCByIndex(0);        
+  int gasValue = analogRead(gasSensorPin);        
+  bool buttonFlame = digitalRead(FLAME_BUTTON_PIN) == LOW; 
   
   // Contar condiciones cumplidas
   int conditionsMet = 0;
@@ -296,22 +300,22 @@ void loop() {
 
   // Lógica de detección
   if (conditionsMet >= 2) {
-    if (!alarmActive) {
-      triggerAlarm(conditionsMet);
-      alarmActive = true;
-    }
+    // Actualiza los LEDs en cada iteración
+    triggerAlarm(conditionsMet);
+    alarmActive = true;
+    
     // Configura el intervalo de la alarma según las condiciones
     if (conditionsMet == 2) {
-      alarmInterval = 2000; // Posible incendio: cada 3 segundos
+      alarmInterval = 2000; // Posible incendio: cada 2 segundos
     } else if (conditionsMet == 3) {
-      alarmInterval = 500; // Incendio seguro: cada 1 segundo
+      alarmInterval = 500;  // Incendio seguro: cada 0.5 segundos
     }
     // Activa la alarma según el intervalo
     if (millis() - previousAlarmTime >= alarmInterval) {
       tone(buzzer, 1000, 500); // Activa el zumbador por 500 ms
-      previousAlarmTime = millis(); // Actualiza el tiempo de la última activación
+      previousAlarmTime = millis();
     }
-} else {
+  } else {
     if (alarmActive) resetSystem();
     alarmActive = false;
   }
@@ -319,16 +323,21 @@ void loop() {
   updateDisplay(temp, gasValue, buttonFlame, conditionsMet);
 }
 
-// Función para activar la alarma
+// Función para activar la alarma y configurar los LEDs según las condiciones
 void triggerAlarm(int conditionsMet) {
-  digitalWrite(red_led, HIGH);
-  digitalWrite(green_led, LOW);
-
   lcd.clear();
   lcd.setCursor(0, 0);
+  digitalWrite(green_led, LOW); // Desactiva el LED verde
+
   if (conditionsMet == 2) {
+    // Se enciende solo el LED amarillo
+    digitalWrite(red_led, LOW);
+    digitalWrite(yellow_led, HIGH);
     lcd.print("POSIBLE INCENDIO!");
   } else if (conditionsMet == 3) {
+    // Se enciende el LED rojo y se apaga el amarillo
+    digitalWrite(red_led, HIGH);
+    digitalWrite(yellow_led, LOW);
     lcd.print("INCENDIO SEGURO!");
   }
 }
@@ -337,8 +346,10 @@ void triggerAlarm(int conditionsMet) {
 void resetSystem() {
   noTone(buzzer);
   digitalWrite(red_led, LOW);
+  digitalWrite(yellow_led, LOW);
   digitalWrite(green_led, HIGH);
 }
+
 // Actualizar pantalla LCD
 void updateDisplay(float temp, int gas, bool flame, int conditionsMet) {
   lcd.clear();
@@ -360,9 +371,8 @@ void updateDisplay(float temp, int gas, bool flame, int conditionsMet) {
     lcd.setCursor(0, 1);
     lcd.print("Gas: ");
     lcd.print(gas);
-    lcd.print("   ");
-  }
+    lcd.print("   ");
+  }
 }
-
 ```
 
