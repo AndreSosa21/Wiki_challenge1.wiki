@@ -113,7 +113,7 @@ Se han elaborado un **diagrama de bloques** y un **diagrama de actividad** para 
   - Los datos procesados se reflejan en la pantalla **LCD 16x2**, conectada mediante el protocolo **I2C**.  
   - En caso de detección de una condición de alerta, el sistema activa los actuadores: un **buzzer pasivo** para la alarma sonora y dos **LEDs (rojo y verde)** para la indicación visual del estado del sistema.  
 
-![Untitled diagram-2025-02-12-024416 (2)](https://github.com/user-attachments/assets/aadbc86e-1dbb-4ca5-b391-beb92256ca11)
+![Untitled diagram-2025-02-17-152027 (1)](https://github.com/user-attachments/assets/84c51b59-52b8-427b-abb1-c3ce80432c63)
 
 - **Diagrama de actividad:** Ilustra el flujo de decisiones del sistema.  
   - Se inicia con la **medición de datos** por parte de los sensores.  
