@@ -1,5 +1,24 @@
 # ¿Cómo puede diseñar un sistema IoT que recoja, analice y controle en tiempo real las condiciones de temperatura, humo-llama y/o gases en los cerros orientales de Bogotá para detectar incendios, y notificar in situ a las autoridades locales de manera efectiva?
 
+## Resumen General
+
+Este trabajo tiene como objetivo diseñar un sistema IoT para realizar la detección temprana de incendios en los cerros orientales de Bogotá. La solución propuesta se basa en un sistema que utiliza sensores de temperatura, detección de gases inflamables y a detección de llamas que están todos conectados a un microcontrolador Arduino Uno R3. Una pantalla LCD es la forma que usa para mostrar la información y si se detecta un incendio se activa un sistema de alarmas visuales y sonoras. El objetivo de esta solución está en la combinación de la detección temprana de incendios junto con la mejora del tiempo de respuesta ante situaciones de emergencia favorece los escenarios de prevención y control de incendios que ocurren en las áreas ecológicas más vulnerables.
+
+**Motivación y Justificación**
+
+Los incendios forestales ocasionan daños importantes por los efectos que producen a la biodiversidad y al ecosistema de los cerros orientales de Bogotá, además de acarrear perdidas económicas y en la calidad de aire. Por el momento, los incendios en los cerros orientales de Bogotá son detectados por la observación y por lo tanto el tiempo de respuesta es elevado. Automatizar la detección de incendios favorece la rapidez de respuesta ante situaciones de emergencia. Se ha elegido un hardware de bajo coste por la necesidad de que el sistema sea escalable en versiones futuras y sea accesible a la mayoría de las comunidades que habitan en la región.
+
+**Estructura de la documentación**
+
+1. **Introducción** - Contexto del problema y objetivos del proyecto.
+2. **Solución Propuesta** - Descripción del sistema (hardware, software) y restricciones de diseño.
+3. **Requisitos del Sistema** - Requisitos funcionales: detección de incendios, activación de alarmas, visualización en LCD, etc; requisitos no funcionales: eficiencia, fiabilidad, resistencia ambiental, etc; requisitos de interfaz de comunicación.
+4. **Diseño del sistema** - Descripción de hardware, conexiones de sensores y actuadores, diagrama de software.
+5. **Implementación y Configuración** - Montaje físico, configuración de software y pruebas preliminares.
+6. **Validación Experimental** - Metodología; evaluación del rendimiento y análisis de resultados en diferentes escenarios.
+7. **Conclusiones y Mejoras** - Resumen de hallazgos más relevantes; limitaciones y recomendaciones para próximas optimizaciones.
+ 
+
 ## Solución Propuesta
 
 ### Objetivos
