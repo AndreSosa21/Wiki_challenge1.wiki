@@ -6,7 +6,7 @@ Este trabajo tiene como objetivo diseñar un sistema IoT para realizar la detecc
 
 **Motivación y Justificación**
 
-Los incendios forestales ocasionan daños importantes por los efectos que producen a la biodiversidad y al ecosistema de los cerros orientales de Bogotá, además de acarrear perdidas económicas y en la calidad de aire. Por el momento, los incendios en los cerros orientales de Bogotá son detectados por la observación y por lo tanto el tiempo de respuesta es elevado. Automatizar la detección de incendios favorece la rapidez de respuesta ante situaciones de emergencia. Se ha elegido un hardware de bajo coste por la necesidad de que el sistema sea escalable en versiones futuras y sea accesible a la mayoría de las comunidades que habitan en la región.
+Los incendios forestales ocasionan daños importantes por los efectos que producen a la biodiversidad y al ecosistema de los cerros orientales de Bogotá, además de acarrear perdidas económicas y en la calidad de aire.[1] Por el momento, los incendios en los cerros orientales de Bogotá son detectados por la observación y por lo tanto el tiempo de respuesta es elevado. Automatizar la detección de incendios favorece la rapidez de respuesta ante situaciones de emergencia. Se ha elegido un hardware de bajo coste por la necesidad de que el sistema sea escalable en versiones futuras y sea accesible a la mayoría de las comunidades que habitan en la región.
 
 **Estructura de la documentación**
 
@@ -230,6 +230,10 @@ Ampliar el sistema sirviendo de más sensores distribuidos sobre diferentes punt
 Integrar inteligencia artificial en el objetivo de mejorar la correcta detección de incendios, así como reducir las falsas alarmas.
 Desarrollar una aplicación móvil que permita el monitoreo, el mismo tiempo, realizar configuraciones sobre el sistema de manera remota.
 El sistema desarrollado supone un gran avance para la detección temprana de incendios, así como una base sólida para futuras mejoras y escalabilidad. 
+
+## Referencias
+
+[1] D. Beltrán, "Alerta por incendios forestales en el norte de Bogotá: vecinos alarmados por gruesa columna de humo," Infobae, 23 de enero de 2025. [En línea]. Disponible en: https://www.infobae.com/colombia/2025/01/23/nuevo-reporte-de-incendios-forestales-en-el-norte-de-bogota-se-registra-una-columna-de-humo/. [Accedido: 17 de febrero de 2025].
 
 ## Anexos
 Código fuente:
