@@ -118,7 +118,7 @@ Se han elaborado un **diagrama de bloques** y un **diagrama de actividad** para 
 - **Diagrama de actividad:** Ilustra el flujo de decisiones del sistema.  
   - Se inicia con la **medición de datos** por parte de los sensores.  
   - Los valores son enviados al **microcontrolador Arduino Uno R3**, que evalúa si los valores superan los umbrales establecidos.  
-  - En caso afirmativo, se activa una **alarma** mediante el buzzer y un LED rojo.  
+  - En caso afirmativo, se activa una **alarma** mediante el buzzer y los LEDs.  
   - Independientemente de la activación de la alarma, los **datos de los sensores se actualizan continuamente** en la pantalla LCD en tiempo real.  
   - Para representar el **ciclo continuo de lectura de sensores**, se ha utilizado una **estructura de bucle** en el diagrama, asegurando que el sistema opere de manera ininterrumpida.  
 
