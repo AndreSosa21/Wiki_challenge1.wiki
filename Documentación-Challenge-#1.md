@@ -6,7 +6,7 @@ Este trabajo tiene como objetivo diseñar un sistema IoT para realizar la detecc
 
 **Motivación y Justificación**
 
-Los incendios forestales ocasionan daños importantes por los efectos que producen a la biodiversidad y al ecosistema de los cerros orientales de Bogotá, además de acarrear perdidas económicas y en la calidad de aire [1]. Por el momento, los incendios en los cerros orientales de Bogotá son detectados por la observación y por lo tanto el tiempo de respuesta es elevado. Automatizar la detección de incendios favorece la rapidez de respuesta ante situaciones de emergencia. Se ha elegido un hardware de bajo coste por la necesidad de que el sistema sea escalable en versiones futuras y sea accesible a la mayoría de las comunidades que habitan en la región.
+Los incendios forestales ocasionan daños importantes por los efectos que producen a la biodiversidad y al ecosistema de los cerros orientales de Bogotá, además de acarrear perdidas económicas y en la calidad de aire [1]. Por el momento, los incendios en los cerros orientales de Bogotá son detectados por la observación y por lo tanto el tiempo de respuesta es elevado. Automatizar la detección de incendios favorece la rapidez de respuesta ante situaciones de emergencia. Se ha elegido un hardware de bajo coste por la necesidad de que el sistema sea escalable en versiones futuras y sea accesible a la mayoría de los caso en la región.
 
 **Estructura de la documentación**
 
