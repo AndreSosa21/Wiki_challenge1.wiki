@@ -12,11 +12,12 @@ Los incendios forestales ocasionan daños importantes por los efectos que produc
 
 1. **Introducción** - Contexto del problema y objetivos del proyecto.
 2. **Solución Propuesta** - Descripción del sistema (hardware, software) y restricciones de diseño.
-3. **Requisitos del Sistema** - Requisitos funcionales: detección de incendios, activación de alarmas, visualización en LCD, etc; requisitos no funcionales: eficiencia, fiabilidad, resistencia ambiental, etc; requisitos de interfaz de comunicación.
-4. **Diseño del sistema** - Descripción de hardware, conexiones de sensores y actuadores, diagrama de software.
-5. **Implementación y Configuración** - Montaje físico, configuración de software y pruebas preliminares.
-6. **Validación Experimental** - Metodología; evaluación del rendimiento y análisis de resultados en diferentes escenarios.
-7. **Conclusiones y Mejoras** - Resumen de hallazgos más relevantes; limitaciones y recomendaciones para próximas optimizaciones.
+ **Requisitos del Sistema** - Requisitos funcionales: detección de incendios, activación de alarmas, visualización en LCD, etc; requisitos no funcionales: eficiencia, fiabilidad, resistencia ambiental, etc; requisitos de interfaz de comunicación.
+ **Diseño del sistema** - Descripción de hardware, conexiones de sensores y actuadores, diagrama de software.
+4. **Implementación y Configuración** - Montaje físico, configuración de software y pruebas preliminares.
+5. **Validación Experimental** - Metodología; evaluación del rendimiento y análisis de resultados en diferentes escenarios.
+6. **Análisis de Resultados** - Eficiencia de deteccion, fiabilidad, rendimiento, limitaciones.
+6. **Conclusiones y Mejoras** - Resumen de hallazgos más relevantes; limitaciones y recomendaciones para próximas optimizaciones.
  
 
 ## Solución Propuesta
