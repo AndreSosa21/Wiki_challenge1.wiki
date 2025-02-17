@@ -230,3 +230,139 @@ Integrar inteligencia artificial en el objetivo de mejorar la correcta detecció
 Desarrollar una aplicación móvil que permita el monitoreo, el mismo tiempo, realizar configuraciones sobre el sistema de manera remota.
 El sistema desarrollado supone un gran avance para la detección temprana de incendios, así como una base sólida para futuras mejoras y escalabilidad. 
 
+## Anexos
+Código fuente:
+```xml
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+#include <OneWire.h>
+#include <DallasTemperature.h>
+
+// Definición de pines y umbrales
+#define TEMP_THRESHOLD 25       // 37°C para prueba (ajustar a 15°C para Bogotá)
+#define GAS_THRESHOLD 700       // Valor analógico para gases
+#define FLAME_BUTTON_PIN 1      // Botón simulando sensor de llama
+
+// Configuración de componentes
+const int buzzer = 12;          // Zumbador en D12
+const int gasSensorPin = A1;    // Sensor de gas en A1
+
+// LED
+int red_led = 9;                // LED Rojo en D9
+int green_led = 8;              // LED Verde en D8
+
+// LCD con I2C (dirección 0x27 puede variar, usar I2C Scanner si es necesario)
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+// Configuración del sensor de temperatura DS18B20
+#define ONE_WIRE_BUS 2          // Pin donde está conectado el sensor DS18B20
+OneWire oneWire(ONE_WIRE_BUS);  // Configura la comunicación OneWire
+DallasTemperature sensors(&oneWire); // Pasa la referencia a la librería DallasTemperature
+
+// Variables de estado
+bool flameDetected = false;      // Estado del "sensor" de llama
+bool alarmActive = false;        // Estado general de alarma
+unsigned long previousAlarmTime = 0; // Tiempo de la última activación de la alarma
+int alarmInterval = 0;           // Intervalo de la alarma (1 segundo o 3 segundos)
+
+void setup() {
+  pinMode(buzzer, OUTPUT);
+  pinMode(red_led, OUTPUT);
+  pinMode(green_led, OUTPUT);
+  pinMode(FLAME_BUTTON_PIN, INPUT_PULLUP); // Botón con resistencia pull-up
+
+  lcd.init();       // Inicializa LCD I2C
+  lcd.backlight();  // Activa retroiluminación
+
+  digitalWrite(green_led, HIGH); // Estado seguro inicial
+  lcd.setCursor(0, 0);
+  lcd.print("Sistema Listo");
+
+  // Inicializa el sensor de temperatura DS18B20
+  sensors.begin();
+}
+void loop() {
+  // Lectura de sensores
+  sensors.requestTemperatures(); // Solicita la temperatura al sensor DS18B20
+  float temp = sensors.getTempCByIndex(0); // Lee la temperatura en Celsius
+  int gasValue = analogRead(gasSensorPin);
+  bool buttonFlame = digitalRead(FLAME_BUTTON_PIN) == LOW; // LOW = botón presionado
+  
+  // Contar condiciones cumplidas
+  int conditionsMet = 0;
+  if (temp > TEMP_THRESHOLD) conditionsMet++;
+  if (gasValue > GAS_THRESHOLD) conditionsMet++;
+  if (buttonFlame) conditionsMet++;
+
+  // Lógica de detección
+  if (conditionsMet >= 2) {
+    if (!alarmActive) {
+      triggerAlarm(conditionsMet);
+      alarmActive = true;
+    }
+    // Configura el intervalo de la alarma según las condiciones
+    if (conditionsMet == 2) {
+      alarmInterval = 2000; // Posible incendio: cada 3 segundos
+    } else if (conditionsMet == 3) {
+      alarmInterval = 500; // Incendio seguro: cada 1 segundo
+    }
+    // Activa la alarma según el intervalo
+    if (millis() - previousAlarmTime >= alarmInterval) {
+      tone(buzzer, 1000, 500); // Activa el zumbador por 500 ms
+      previousAlarmTime = millis(); // Actualiza el tiempo de la última activación
+    }
+} else {
+    if (alarmActive) resetSystem();
+    alarmActive = false;
+  }
+
+  updateDisplay(temp, gasValue, buttonFlame, conditionsMet);
+}
+
+// Función para activar la alarma
+void triggerAlarm(int conditionsMet) {
+  digitalWrite(red_led, HIGH);
+  digitalWrite(green_led, LOW);
+
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  if (conditionsMet == 2) {
+    lcd.print("POSIBLE INCENDIO!");
+  } else if (conditionsMet == 3) {
+    lcd.print("INCENDIO SEGURO!");
+  }
+}
+
+// Función para resetear el sistema
+void resetSystem() {
+  noTone(buzzer);
+  digitalWrite(red_led, LOW);
+  digitalWrite(green_led, HIGH);
+}
+// Actualizar pantalla LCD
+void updateDisplay(float temp, int gas, bool flame, int conditionsMet) {
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  
+  if (alarmActive) {
+    if (conditionsMet == 2) {
+      lcd.print("POSIBLE INCENDIO!");
+    } else if (conditionsMet == 3) {
+      lcd.print("INCENDIO SEGURO!");
+    }
+    lcd.setCursor(0, 1);
+    lcd.print("Llama:");
+    lcd.print(flame ? "SI " : "NO ");
+  } else {
+    lcd.print("Temp: ");
+    lcd.print(temp);
+    lcd.print("C");
+    lcd.setCursor(0, 1);
+    lcd.print("Gas: ");
+    lcd.print(gas);
+    lcd.print("   ");
+  }
+}
+
+```
+
