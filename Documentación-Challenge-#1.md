@@ -216,3 +216,17 @@ Se probaron tres escenarios distintos, combinando los sensores y evaluando la re
 - **Sensor de llama:** Puede ser afectado por la iluminación ambiental; se recomienda calibración adicional.
 - **Tiempo de activación del MQ-2:** Requiere precalentamiento antes de ofrecer mediciones estables.
 
+## Conclusiones, Retos y Trabajo Futuro
+
+El sistema IoT para detección temprana de incendios en los cerros orientales de Bogotá, ha mostrado ser una solución eficaz y realizable para mejorar la respuesta ante emergencias. Durante las pruebas, el sistema ha reaccionado correctamente a niveles de alerta, mostrando capacidad para diferenciar entre una amenaza potencial y una confirmación de incendio.
+### Retos Presentados
+La calibración de los sensores, sobre todo el sensor de temperatura, presentó algunos inconvenientes debido a rangos de temperaturas inapropiados de acuerdoo al ambiente.
+La sensibilidad del sensor de llamas frente a la iluminación ambiental provocó la necesidad de ajustar los umbrales de detección.
+La integración del software fue necesario optimizarla, ya que la actualización de datos en la pantalla LCD podía afectar la velocidad de respuesta del sistema.
+### Trabajo Futuro
+Se buscará implementar comunicación sin hilos para enviar alertas remotas a entidades del gobierno y brigadas de emergencia.
+Ampliar el sistema sirviendo de más sensores distribuidos sobre diferentes puntos de los cerros.
+Integrar inteligencia artificial en el objetivo de mejorar la correcta detección de incendios, así como reducir las falsas alarmas.
+Desarrollar una aplicación móvil que permita el monitoreo, el mismo tiempo, realizar configuraciones sobre el sistema de manera remota.
+El sistema desarrollado supone un gran avance para la detección temprana de incendios, así como una base sólida para futuras mejoras y escalabilidad. 
+
