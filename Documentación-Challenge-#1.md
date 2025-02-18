@@ -19,6 +19,7 @@ Los incendios forestales ocasionan daños importantes por los efectos que produc
 4. **Implementación y Configuración** - Montaje físico, configuración de software y pruebas preliminares.
 5. **Validación Experimental** - Metodología; evaluación del rendimiento y análisis de resultados en diferentes escenarios.
 6. **Análisis de Resultados** - Eficiencia de deteccion, fiabilidad, rendimiento, limitaciones.
+7. **Implementación Real** - Consideraciones y viabilidad
 6. **Conclusiones y Mejoras** - Resumen de hallazgos más relevantes; limitaciones y recomendaciones para próximas optimizaciones.
  
 
@@ -161,7 +162,7 @@ El sistema está conectado en una **placa protoboard**, con el **Arduino Uno R3*
 
 #### Conexión de Actuadores:
 - **LED verde** → Pin digital 8
-- **LED amarillo** → Pin digital 7
+- **LED amarillo** → Pin digital 10
 - **LED rojo** → Pin digital 9
 - **Buzzer** → Pin digital 12
 - **Pantalla LCD I2C** → SDA (A4), SCL (A5), VCC (5V), GND (GND)
@@ -268,6 +269,7 @@ El sistema desarrollado supone un gran avance para la detección temprana de inc
 ## Referencias
 
 [1] D. Beltrán, "Alerta por incendios forestales en el norte de Bogotá: vecinos alarmados por gruesa columna de humo," Infobae, 23 de enero de 2025. [En línea]. Disponible en: https://www.infobae.com/colombia/2025/01/23/nuevo-reporte-de-incendios-forestales-en-el-norte-de-bogota-se-registra-una-columna-de-humo/. [Accedido: 17 de febrero de 2025].
+
 [2] BECOLVE DIGITAL, "¿Qué es LoRaWAN?", BECOLVE Digital Blog, [Online]. Available: https://becolve.com/blog/que-es-lorawan/. [Accessed: 17-Feb-2025].
 
 ## Anexos
