@@ -229,31 +229,35 @@ Se probaron tres escenarios distintos, combinando los sensores y evaluando la re
 - **Sensor de llama:** Puede ser afectado por la iluminación ambiental; se recomienda calibración adicional.
 - **Tiempo de activación del MQ-2:** Requiere precalentamiento antes de ofrecer mediciones estables.
 
-## Implementación Real
-### Viabilidad del Sistema
-La implementación del sistema IoT para detección temprana de incendios en los cerros orientales de Bogotá es viable gracias a su bajo costo, facilidad de instalación y rápida respuesta ante emergencias. Utilizando sensores de temperatura, gas y detección de llamas conectados a un Arduino Uno R3, el sistema puede monitorear condiciones de riesgo en tiempo real y activar alarmas locales. Su autonomía operativa sin conexión a internet lo hace ideal para zonas de difícil acceso.
+## 4. Implementación Real y Viabilidad del Sistema
 
-### Factores Clave para la Implementación:
+Si bien el prototipo desarrollado permite evaluar el concepto de detección temprana de incendios mediante sensores conectados a un Arduino Uno R3, su implementación a gran escala requiere modificaciones y mejoras para garantizar su efectividad en entornos reales.
 
-Económico: Uso de componentes accesibles y de bajo consumo energético.
-Escalabilidad: Puede expandirse con más nodos de sensores en diferentes puntos estratégicos.
-Fiabilidad: Múltiples sensores reducen falsas alarmas al requerir la activación de al menos dos parámetros antes de generar una alerta.
+### 4.1. Consideraciones para la Implementación Real
 
-### Proceso de Implementación
-Despliegue de Sensores: Instalación de módulos de monitoreo en puntos críticos de los cerros, alimentados con baterías solares para autonomía.
-Conectividad y Procesamiento: Uso de un Arduino Uno R3 para recibir datos de los sensores y activar alarmas visuales y sonoras en caso de incendio.
-Alertas y Comunicación: Posible integración con un módulo LoRa o GSM en futuras versiones para enviar notificaciones remotas a bomberos y autoridades.
-Mantenimiento y Monitoreo: Revisión periódica de sensores y calibración para mantener la precisión del sistema.
+Para desplegar el sistema en una zona extensa como los cerros orientales de Bogotá, se deben abordar los siguientes aspectos clave:
+
+- **Infraestructura de Comunicaciones**: La falta de conectividad en muchas áreas obliga a considerar tecnologías de comunicación de largo alcance como LoRaWAN o redes de malla [2].
+- **Autonomía Energética**: Se requeriría alimentación mediante paneles solares y/o baterías de respaldo para asegurar el funcionamiento continuo.
+- **Sensores de Grado Industrial**: Para mejorar la precisión y durabilidad, los sensores del prototipo deben ser reemplazados por versiones más robustas y con certificaciones ambientales.
+- **Mecanismos de Alerta**: Se integrarían sistemas de alerta remota a cuerpos de bomberos y autoridades mediante plataformas en la nube y aplicaciones móviles.
+
+### 4.2. Viabilidad Técnica y Económica
+
+- **Factibilidad Técnica**: El uso de tecnología IoT con comunicación inalámbrica y sensores especializados es viable, pero requiere pruebas extensivas en condiciones reales para calibrar umbrales y minimizar falsas alarmas.
+- **Costos de Implementación**: La migración del prototipo a un sistema funcional a gran escala implica costos elevados en hardware, infraestructura y mantenimiento. Sin embargo, su implementación escalonada en zonas críticas podría optimizar la inversión.
+- **Sostenibilidad**: La integración con fuentes de energía renovables y el uso de redes de bajo consumo permitirían un mantenimiento eficiente y costos operativos reducidos.
+- **Impacto Social y Ambiental**: Un sistema de detección temprana de incendios contribuiría significativamente a la conservación de los ecosistemas, reducción de pérdidas económicas y protección de comunidades cercanas.
 
 ## Conclusiones, Retos y Trabajo Futuro
 
-El sistema IoT para detección temprana de incendios en los cerros orientales de Bogotá, ha mostrado ser una solución eficaz y realizable para mejorar la respuesta ante emergencias. Durante las pruebas, el sistema ha reaccionado correctamente a niveles de alerta, mostrando capacidad para diferenciar entre una amenaza potencial y una confirmación de incendio.
+El prototipo del sistema IoT para detección temprana de incendios en los cerros orientales de Bogotá, ha mostrado ser una solución eficaz y realizable para mejorar la respuesta ante emergencias. Durante las pruebas, el sistema ha reaccionado correctamente a niveles de alerta, mostrando capacidad para diferenciar entre una amenaza potencial y una confirmación de incendio.
 ### Retos Presentados
-La calibración de los sensores, sobre todo el sensor de temperatura, presentó algunos inconvenientes debido a rangos de temperaturas inapropiados de acuerdoo al ambiente.
+La calibración de los sensores, sobre todo el sensor de temperatura, presentó algunos inconvenientes debido a rangos de temperaturas inapropiados de acuerdo al ambiente.
 La sensibilidad del sensor de llamas frente a la iluminación ambiental provocó la necesidad de ajustar los umbrales de detección.
 La integración del software fue necesario optimizarla, ya que la actualización de datos en la pantalla LCD podía afectar la velocidad de respuesta del sistema.
 ### Trabajo Futuro
-Se buscará implementar comunicación sin hilos para enviar alertas remotas a entidades del gobierno y brigadas de emergencia.
+Se buscaría implementar comunicación sin hilos para enviar alertas remotas a entidades del gobierno y brigadas de emergencia.
 Ampliar el sistema sirviendo de más sensores distribuidos sobre diferentes puntos de los cerros.
 Integrar inteligencia artificial en el objetivo de mejorar la correcta detección de incendios, así como reducir las falsas alarmas.
 Desarrollar una aplicación móvil que permita el monitoreo, el mismo tiempo, realizar configuraciones sobre el sistema de manera remota.
@@ -262,6 +266,7 @@ El sistema desarrollado supone un gran avance para la detección temprana de inc
 ## Referencias
 
 [1] D. Beltrán, "Alerta por incendios forestales en el norte de Bogotá: vecinos alarmados por gruesa columna de humo," Infobae, 23 de enero de 2025. [En línea]. Disponible en: https://www.infobae.com/colombia/2025/01/23/nuevo-reporte-de-incendios-forestales-en-el-norte-de-bogota-se-registra-una-columna-de-humo/. [Accedido: 17 de febrero de 2025].
+[2] BECOLVE DIGITAL, "¿Qué es LoRaWAN?", BECOLVE Digital Blog, [Online]. Available: https://becolve.com/blog/que-es-lorawan/. [Accessed: 17-Feb-2025].
 
 ## Anexos
 Código fuente:
