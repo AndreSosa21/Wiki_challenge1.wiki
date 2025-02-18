@@ -1,5 +1,7 @@
 # Diseño e Implementación de un Sistema IoT para la Detección Temprana de Incendios en los Cerros Orientales de Bogotá con Monitoreo en Tiempo Real y Notificación Automática a Autoridades
 
+## Autores : Rafael Salcedo, Tomás Barrios y Andrea Sosa
+
 ## Resumen General
 
 Este trabajo tiene como objetivo diseñar un sistema IoT para realizar la detección temprana de incendios en los cerros orientales de Bogotá. La solución propuesta se basa en un sistema que utiliza sensores de temperatura, detección de gases inflamables y detección de llamas que están todos conectados a un microcontrolador Arduino Uno R3. Una pantalla LCD es la forma que usa para mostrar la información y si se detecta un incendio se activa un sistema de alarmas visuales y sonoras. El objetivo de esta solución está en la combinación de la detección temprana de incendios junto con la mejora del tiempo de respuesta ante situaciones de emergencia favoreciedno los escenarios de prevención y control de incendios que ocurren en las áreas ecológicas más vulnerables.
