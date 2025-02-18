@@ -260,7 +260,7 @@ Código fuente:
 // Definición de pines y umbrales
 #define TEMP_THRESHOLD 25       // 37°C para prueba (ajustar a 15°C para Bogotá)
 #define GAS_THRESHOLD 700       // Valor analógico para gases
-#define FLAME_BUTTON_PIN 1      // Botón simulando sensor de llama
+#define FLAME_BUTTON_PIN 1      // Sensor de llama
 
 // Configuración de componentes
 const int buzzer = 12;          // Zumbador en D12
