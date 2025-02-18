@@ -149,10 +149,10 @@ El sistema se diseñó considerando la escalabilidad a una solución real. Se pr
 
 ## Configuración Experimental
 
-### 1. Objetivo de la Experiencia
+### Objetivo de la Experiencia
 Validar el funcionamiento del sistema de detección temprana de incendios mediante pruebas controladas con los sensores de temperatura, gas y llama, evaluando la respuesta de los actuadores (LEDs, buzzer y LCD) bajo diferentes escenarios de riesgo.
 
-### 2. Descripción del Alambrado
+### Descripción del Alambrado
 El sistema está conectado en una **placa protoboard**, con el **Arduino Uno R3** como unidad central de procesamiento.
 
 #### Conexión de Sensores:
@@ -171,7 +171,7 @@ El sistema está conectado en una **placa protoboard**, con el **Arduino Uno R3*
 
 ## Resultados Experimentales
 
-### 1. Pruebas Realizadas
+### Pruebas Realizadas
 Se realizaron **pruebas unitarias** para verificar el correcto funcionamiento de cada sensor y actuador de forma independiente, seguidas de **pruebas de integración** para evaluar la respuesta del sistema completo.
 
 #### **Pruebas Unitarias:**
