@@ -2,11 +2,11 @@
 
 ## Resumen General
 
-Este trabajo tiene como objetivo diseñar un sistema IoT para realizar la detección temprana de incendios en los cerros orientales de Bogotá. La solución propuesta se basa en un sistema que utiliza sensores de temperatura, detección de gases inflamables y a detección de llamas que están todos conectados a un microcontrolador Arduino Uno R3. Una pantalla LCD es la forma que usa para mostrar la información y si se detecta un incendio se activa un sistema de alarmas visuales y sonoras. El objetivo de esta solución está en la combinación de la detección temprana de incendios junto con la mejora del tiempo de respuesta ante situaciones de emergencia favorece los escenarios de prevención y control de incendios que ocurren en las áreas ecológicas más vulnerables.
+Este trabajo tiene como objetivo diseñar un sistema IoT para realizar la detección temprana de incendios en los cerros orientales de Bogotá. La solución propuesta se basa en un sistema que utiliza sensores de temperatura, detección de gases inflamables y detección de llamas que están todos conectados a un microcontrolador Arduino Uno R3. Una pantalla LCD es la forma que usa para mostrar la información y si se detecta un incendio se activa un sistema de alarmas visuales y sonoras. El objetivo de esta solución está en la combinación de la detección temprana de incendios junto con la mejora del tiempo de respuesta ante situaciones de emergencia favoreciedno los escenarios de prevención y control de incendios que ocurren en las áreas ecológicas más vulnerables.
 
 **Motivación y Justificación**
 
-Los incendios forestales ocasionan daños importantes por los efectos que producen a la biodiversidad y al ecosistema de los cerros orientales de Bogotá, además de acarrear perdidas económicas y en la calidad de aire [1]. Por el momento, los incendios en los cerros orientales de Bogotá son detectados por la observación y por lo tanto el tiempo de respuesta es elevado. Automatizar la detección de incendios favorece la rapidez de respuesta ante situaciones de emergencia. Se ha elegido un hardware de bajo coste por la necesidad de que el sistema sea escalable en versiones futuras y sea accesible a la mayoría de los caso en la región.
+Los incendios forestales ocasionan daños importantes por los efectos que producen a la biodiversidad y al ecosistema de los cerros orientales de Bogotá, además de acarrear perdidas económicas y en la calidad de aire [1]. Por el momento, los incendios en los cerros orientales de Bogotá son detectados por la observación y por lo tanto el tiempo de respuesta es elevado. Automatizar la detección de incendios favorece la rapidez de respuesta ante situaciones de emergencia. Para el prototipo se ha elegido un hardware de bajo coste por la necesidad de que el sistema sea escalable en versiones futuras y sea accesible a la mayoría de los casos en la región.
 
 **Estructura de la documentación**
 
@@ -69,13 +69,13 @@ El diseño del sistema IoT para la detección temprana de incendios se basa en u
 - Capacidad de procesamiento limitada del microcontrolador.  
 
 #### Económicas  
-- Desarrollo con componentes de bajo costo para garantizar accesibilidad y viabilidad financiera del proyecto.  
+- Desarrollo con componentes de bajo costo para garantizar accesibilidad y viabilidad.  
 
 #### Espacio y peso  
 - Diseño compacto y liviano para facilitar su instalación en zonas de difícil acceso.  
 
 #### Escalabilidad  
-- Posibilidad de ampliar la red de sensores en futuras versiones para mejorar cobertura y precisión.  
+- Posibilidad de ampliar la red de sensores en futuras versiones para mejorar cobertura y precisión. Así como la implementación de protocolos de configuración.
 
 
 
@@ -111,20 +111,18 @@ Se han elaborado un **diagrama de bloques** y un **diagrama de actividad** para 
 - **Diagrama de bloques (Hardware):** Representa la estructura general del sistema, mostrando la relación entre los sensores, el microcontrolador y los actuadores.  
   - El **Arduino Uno R3** actúa como el centro de procesamiento, recibiendo datos del sensor de temperatura **DS18B20** mediante el protocolo **OneWire**, del sensor de gas **MQ-2** a través de una **entrada analógica** y del sensor de llama infrarrojo por una **entrada digital**.  
   - Los datos procesados se reflejan en la pantalla **LCD 16x2**, conectada mediante el protocolo **I2C**.  
-  - En caso de detección de una condición de alerta, el sistema activa los actuadores: un **buzzer pasivo** para la alarma sonora y dos **LEDs (rojo y verde)** para la indicación visual del estado del sistema.  
+  - En caso de detección de una condición de alerta, el sistema activa los actuadores: un **buzzer pasivo** para la alarma sonora y LEDs para la indicación visual del estado del sistema.  
 
 ![Untitled diagram-2025-02-17-152027 (1)](https://github.com/user-attachments/assets/84c51b59-52b8-427b-abb1-c3ce80432c63)
-- **Diagrama de bloques (Software):** Representa la estructura general del sistema, mostrando la relación entre los sensores, el microcontrolador y los actuadores.
-    - El **Arduino Uno R3** actúa como el centro de procesamiento, recibiendo datos de:
-        - El sensor de **temperatura DS18B20** mediante el protocolo **OneWire**.
-        - El sensor de **gas MQ-2** a través de una **entrada analógica**.
-        - El sensor de **llama infrarrojo** por una **entrada digital**.
-    - Los datos procesados se reflejan en la pantalla **LCD 16x2**, conectada mediante el protocolo **I2C**.
-    - En caso de detección de una condición de alerta, el sistema activa los actuadores:
-    - Un **buzzer pasivo** para la alarma sonora.
-    - Dos **LEDs (rojo y verde)** para la indicación visual del estado del sistema.
-
-    - Ciclo continuo: Si las condiciones vuelven a la normalidad, se apagan las alarmas y se enciende el **LED Verde**.
+- **Diagrama de bloques (Software):** muestra el flujo de decisión del sistema IoT para detectar incendios, indicando cómo los sensores evalúan condiciones y activan alarmas según la severidad del evento.
+    - Entrada de Sensores: El sistema recopila datos de un sensor de temperatura DS18B20, un sensor de gas MQ y un sensor de llama/botón.
+    - Evaluación de Condiciones: Arduino analiza si dos o más sensores detectan valores anómalos para determinar una posible situación de incendio.
+    - Estados del Sistema:
+        - Estado Seguro: Si menos de dos sensores detectan peligro, se enciende el LED verde y el LCD muestra las lecturas.
+        - Posible Incendio: Si exactamente dos condiciones se cumplen, se enciende el LED amarillo y el LCD muestra una advertencia.
+        - Incendio Seguro: Si las tres condiciones se cumplen, se activa el LED rojo, el buzzer y el LCD indica "Peligro".
+    - Notificación y Alarma: En caso de incendio confirmado, el buzzer suena en intervalos y los LEDs indican la severidad del evento.
+    - Reinicio del Sistema: Cuando las condiciones vuelven a la normalidad, el sistema apaga las alarmas y enciende el LED verde.
 
 
 ![mermaid-diagram-2025-02-17-165325 (1)](https://github.com/user-attachments/assets/9ec52be5-cdf9-457a-bf0d-b1773e7b5c71)
@@ -216,7 +214,7 @@ Se probaron tres escenarios distintos, combinando los sensores y evaluando la re
 ### **Eficiencia en la Detección**
 - El sistema responde correctamente a los distintos niveles de alerta.
 - Se observó que el sensor MQ-2 tarda unos segundos en estabilizarse, lo que puede generar retrasos en la detección de gases.
--Al igual que el sensor de gases MQ-2, el sensor de temperatura DS18B20 tarda tiempo en equilibrarse luego de un cambio de temperatura.
+- Al igual que el sensor de gases MQ-2, el sensor de temperatura DS18B20 tarda tiempo en equilibrarse luego de un cambio de temperatura.
 
 ### **Fiabilidad y Precisión**
 - La combinación de sensores evita falsas alarmas, ya que se requiere la activación de al menos dos factores para generar una alerta significativa.
