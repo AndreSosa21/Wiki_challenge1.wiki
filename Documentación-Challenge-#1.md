@@ -231,6 +231,22 @@ Se probaron tres escenarios distintos, combinando los sensores y evaluando la re
 - **Sensor de llama:** Puede ser afectado por la iluminación ambiental; se recomienda calibración adicional.
 - **Tiempo de activación del MQ-2:** Requiere precalentamiento antes de ofrecer mediciones estables.
 
+## Implementación Real
+### Viabilidad del Sistema
+La implementación del sistema IoT para detección temprana de incendios en los cerros orientales de Bogotá es viable gracias a su bajo costo, facilidad de instalación y rápida respuesta ante emergencias. Utilizando sensores de temperatura, gas y detección de llamas conectados a un Arduino Uno R3, el sistema puede monitorear condiciones de riesgo en tiempo real y activar alarmas locales. Su autonomía operativa sin conexión a internet lo hace ideal para zonas de difícil acceso.
+
+### Factores Clave para la Implementación:
+
+Económico: Uso de componentes accesibles y de bajo consumo energético.
+Escalabilidad: Puede expandirse con más nodos de sensores en diferentes puntos estratégicos.
+Fiabilidad: Múltiples sensores reducen falsas alarmas al requerir la activación de al menos dos parámetros antes de generar una alerta.
+
+### Proceso de Implementación
+Despliegue de Sensores: Instalación de módulos de monitoreo en puntos críticos de los cerros, alimentados con baterías solares para autonomía.
+Conectividad y Procesamiento: Uso de un Arduino Uno R3 para recibir datos de los sensores y activar alarmas visuales y sonoras en caso de incendio.
+Alertas y Comunicación: Posible integración con un módulo LoRa o GSM en futuras versiones para enviar notificaciones remotas a bomberos y autoridades.
+Mantenimiento y Monitoreo: Revisión periódica de sensores y calibración para mantener la precisión del sistema.
+
 ## Conclusiones, Retos y Trabajo Futuro
 
 El sistema IoT para detección temprana de incendios en los cerros orientales de Bogotá, ha mostrado ser una solución eficaz y realizable para mejorar la respuesta ante emergencias. Durante las pruebas, el sistema ha reaccionado correctamente a niveles de alerta, mostrando capacidad para diferenciar entre una amenaza potencial y una confirmación de incendio.
