@@ -232,11 +232,11 @@ Se probaron tres escenarios distintos, combinando los sensores y evaluando la re
 - **Sensor de llama:** Puede ser afectado por la iluminación ambiental; se recomienda calibración adicional.
 - **Tiempo de activación del MQ-2:** Requiere precalentamiento antes de ofrecer mediciones estables.
 
-## 4. Implementación Real y Viabilidad del Sistema
+## Implementación Real y Viabilidad del Sistema
 
 Si bien el prototipo desarrollado permite evaluar el concepto de detección temprana de incendios mediante sensores conectados a un Arduino Uno R3, su implementación a gran escala requiere modificaciones y mejoras para garantizar su efectividad en entornos reales.
 
-### 4.1. Consideraciones para la Implementación Real
+### Consideraciones para la Implementación Real
 
 Para desplegar el sistema en una zona extensa como los cerros orientales de Bogotá, se deben abordar los siguientes aspectos clave:
 
@@ -245,7 +245,7 @@ Para desplegar el sistema en una zona extensa como los cerros orientales de Bogo
 - **Sensores de Grado Industrial**: Para mejorar la precisión y durabilidad, los sensores del prototipo deben ser reemplazados por versiones más robustas y con certificaciones ambientales.
 - **Mecanismos de Alerta**: Se integrarían sistemas de alerta remota a cuerpos de bomberos y autoridades mediante plataformas en la nube y aplicaciones móviles.
 
-### 4.2. Viabilidad Técnica y Económica
+### Viabilidad Técnica y Económica
 
 - **Factibilidad Técnica**: El uso de tecnología IoT con comunicación inalámbrica y sensores especializados es viable, pero requiere pruebas extensivas en condiciones reales para calibrar umbrales y minimizar falsas alarmas.
 - **Costos de Implementación**: La migración del prototipo a un sistema funcional a gran escala implica costos elevados en hardware, infraestructura y mantenimiento. Sin embargo, su implementación escalonada en zonas críticas podría optimizar la inversión.
