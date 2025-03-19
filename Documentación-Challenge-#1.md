@@ -145,6 +145,29 @@ Se han elaborado un **diagrama de bloques** y un **diagrama de actividad** para 
 El sistema se diseñó considerando la escalabilidad a una solución real. Se presentan los esquemáticos de interconexión del **prototipo funcional**.
 ![image](https://github.com/user-attachments/assets/aaf86671-eba1-4ff9-b376-60f5acb49035)
 
+### Umbrales de Temperatura de Incendio
+En el proceso de diseño, inicialmente se estableció un umbral de temperatura entre **8.4°C y 13°C**. Sin embargo, durante las pruebas en laboratorio, se observó que la temperatura ambiente promedio era de **24°C**, por lo que se escaló el umbral a **27°C** para facilitar las pruebas y garantizar una detección efectiva.
+
+### Detección de Gases, Humo y Llama
+El sistema incorpora sensores específicos para detectar incendios:
+- **Sensor DS18B20 (Medición de Temperatura)**: Se utilizó este sensor debido a su alta fiabilidad y precisión en la detección de temperatura, permitiendo establecer umbrales adecuados para la detección de incendios.
+- **Sensor MQ-2 (Detección de Gases Inflamables y Humo)**: Se estableció un umbral de **300 ppm** como valor crítico para indicar la presencia de gases inflamables en concentraciones peligrosas.
+- **Sensor de Llama**: Detecta la presencia de llamas en un rango de 760 nm a 1100 nm de longitud de onda. Se ha configurado para activar alertas cuando se detecta radiación infrarroja en un umbral superior al nivel de fondo normal.
+
+### Estándares de Ingeniería Utilizados
+Para garantizar la confiabilidad del sistema, se han considerado los siguientes estándares:
+- **ISO/IEC/IEEE 29148:2011**: Definición de requerimientos funcionales y no funcionales en sistemas de ingeniería.
+- **IEEE 802.15.4**: Protocolo de comunicación inalámbrica para IoT de bajo consumo, aplicable a la conectividad entre los sensores y la unidad central.
+- **UML y SMART**: Métodos utilizados para la documentación y estructuración del diseño del sistema.
+
+### Criterios de Diseño Establecidos
+Los criterios de diseño fueron definidos considerando la funcionalidad y las condiciones del entorno de implementación:
+- **Precisión en la medición**: Se seleccionaron sensores con márgenes de error mínimos para evitar falsas alarmas.
+- **Tiempo de respuesta**: El sistema debe detectar una anomalía y generar una alerta en menos de **5 segundos**.
+- **Tolerancia a fallos**: Redundancia en la detección mediante múltiples sensores para minimizar falsos positivos.
+- **Consumo energético**: Se diseñó el sistema para operar con bajo consumo energético, empleando protocolos de comunicación optimizados.
+
+Con estas modificaciones, el diseño del sistema cumple con estándares reconocidos y garantiza una detección temprana de incendios eficiente y precisa.
 
 
 ## Configuración Experimental
