@@ -157,7 +157,6 @@ El sistema incorpora sensores específicos para detectar incendios:
 ### Estándares de Ingeniería Utilizados
 Para garantizar la confiabilidad del sistema, se han considerado los siguientes estándares:
 - **ISO/IEC/IEEE 29148:2011**: Definición de requerimientos funcionales y no funcionales en sistemas de ingeniería.
-- **IEEE 802.15.4**: Protocolo de comunicación inalámbrica para IoT de bajo consumo, aplicable a la conectividad entre los sensores y la unidad central.
 - **UML y SMART**: Métodos utilizados para la documentación y estructuración del diseño del sistema.
 
 ### Criterios de Diseño Establecidos
